@@ -1,0 +1,215 @@
+Auf dieser Seite stehe die Befehle die nur bestimmte Rollen ausführen können Bot-Owner (+D), Bot-Admins (+A), Game-Mods (+G) etc....
+
+== Admin Befehle ==
+Diese Befehle erfordern entweder Administrator- oder Eigentümer-Zugriffsrechte Als Rollen oder können dem Benutzer mittels `!fflags` zugewiesen werden. Das für den jeweiligen Befehl erforderliche Flag ist in der Überschrift angegeben; alternativ können Administratoren (Personen mit dem `+F`-Flag) sämtliche Administratorbefehle ausführen.
+
+=== !aftergame <command> [parameters] (+D) ===
+
+Bewirkt, dass der angegebene !Befehl nach Abschluss des aktuellen Spiels ausgeführt wird. Du musst weiterhin über die Berechtigung verfügen, den jeweiligen Befehl auszuführen. Es kann jeweils nur ein „faftergame“-Befehl aktiv sein; bei einer erneuten Verwendung für dasselbe Spiel wird die vorherige Einstellung überschrieben. (Hinweis: Dies liegt an der internen Funktionsweise dieses Befehls und könnte sich in Zukunft ändern.)
+
+'''Aliases:''' !faftergame
+
+=== !fday (+G) ===
+
+Beendet die Nacht sofort. Alle Nachtbefehle, die vor der Verwendung von !fday erteilt wurden, werden dennoch ausgeführt (wie etwa Tötungen, das Verteilen von Totems usw.).
+
+=== !fdie [-force{{!}}-dirty] [reason]}} (+D) ===
+
+Veranlasst den Bot dazu, den Server zu verlassen und sich anschließend zu beenden (wobei der Prozess des Bots terminiert wird). Wird der Befehl während eines laufenden Spiels verwendet, muss {{c|-force}} hinzugefügt werden, um ein versehentliches Beenden zu verhindern. Wird ein Grund angegeben, so erscheint dieser in der Abmeldenachricht. Die Option {{c|-dirty}} erzwingt ein sofortiges Beenden des Bots (ohne zu versuchen, ein laufendes Spiel oder andere Vorgänge ordnungsgemäß abzuschließen). Dies ist hilfreich, falls der reguläre Beendigungsvorgang Fehler meldet. Wird dieser Befehl während eines Schreibvorgangs auf das Dateisystem oder in die Datenbank ausgeführt, so wird dieser Vorgang in seinem aktuellen Zustand abgebrochen. Dies kann zu einem inkonsistenten oder beschädigten Zustand führen, der eine manuelle Bereinigung erforderlich macht. Daher sind regelmäßige Backups dringend zu empfehlen, und diese Option sollte nur als letztes Mittel eingesetzt werden.
+
+'''Aliases:''' !fbye
+
+=== !fdo <target> <message> (+G) ===
+
+Veranlasst den Bot dazu, eine Aktionsnachricht an ein Ziel zu senden (ähnlich wie bei `/me`). Wird der Befehl von einem Nicht-Administrator verwendet, ist der Hauptkanal das einzige zulässige Ziel; andernfalls kann ein beliebiges Ziel angegeben werden.
+
+'''Aliases:''' !fme
+
+=== !fgame <gamemode> (+G) ===
+
+Erzwingt die Auswahl eines bestimmten Spielmodus und deaktiviert die Abstimmung über Spielmodi durch die Spieler. Neben den regulären Modi steht der spezielle Modus zur Verfügung, mit dem beliebige Rollen festgelegt werden können. Die Syntax für diesen Rollen-Modus sieht wie folgt aus: 
+'''!fgame roles=<role>:<number>[,<role>:<number>...][,default:villager|cultist][,role reveal:on|off]'''
+Example: '''!fgame roles=wolf:2,guardian angel:1,seer:1'''
+
+=== !fgoat <phrase> (+G) ===
+
+Bewirkt, dass eine Ziege vorbeikommt und den übergebenen Ausdruck heftig tritt oder mit dem Kopf stößt. Dies umgeht etwaige Einschränkungen für !goat, da der Befehl unbegrenzt oft und zu jedem beliebigen Zeitpunkt (nicht nur tagsüber) verwendet werden kann.
+
+=== !fjoin <nick1> [nick2...] (+A) ===
+
+Bewirkt, dass der Bot jeden in der Parameterliste angegebenen Nick so behandelt, als hätte dieser einen `!join`-Befehl ausgeführt. Wenn ein Nick mit einer Stasis-Dauer von genau einer Spielrunde belegt ist, wird diese Stasis aufgehoben und der Nutzer tritt dem Spiel bei. Ist ein Nick mit einer Stasis-Dauer von mehr als einer Spielrunde belegt, erfolgt durch diesen Befehl kein Beitritt – die Stasis muss in diesem Fall zunächst mittels `!fstasis` entfernt werden.
+
+Wenn der Debug-Modus aktiviert ist, können auf diese Weise „Fake-Nicks“ hinzugefügt werden. Ein „Fake-Nick“ ist ein Spitzname, der ausschließlich aus Zahlen besteht.
+
+=== !lastgame [command] (+D) ===
+
+Verhindert das Starten neuer Spiele und führt optional nach Abschluss des aktuellen Spiels einen Befehl aus – so, als hätten Sie den Befehl `!faftergame` verwendet. Der Bot muss neu gestartet werden (etwa mittels `!frestart`, über die Befehlszeile, durch Beenden und erneutes Starten des Prozesses oder Ähnliches), bevor neue Spiele begonnen werden können.
+
+'''Aliases:''' !flastgame
+
+=== !fleave <nick1> [nick2...] (+G) ===
+Bewirkt, dass der Bot jeden Nicknamen in der Parameterliste so behandelt, als hätte der jeweilige Nutzer den Befehl !leave ausgeführt. Dies führt nicht dazu, dass die betroffenen Nutzer in den Stasis-Zustand versetzt werden – selbst dann nicht, wenn gerade ein Spiel läuft.
+
+'''Aliases:''' !fquit
+
+=== !fnight (+G) ===
+
+Beendet den Tag sofort, so als wäre dessen maximale Dauer erreicht. Falls aktuell Abstimmungen laufen, werden diese ausgewertet (bei einem Gleichstand scheidet niemand aus).
+
+=== !force <nick> <command> (+G) ===
+
+Erzwingt die Ausführung des angegebenen Befehls durch den gewählten Nicknamen. Wird als Nickname „*“ verwendet, müssen alle aktuell mitspielenden Personen den Befehl ausführen. Der Befehl darf kein Admin-Befehl sein, es sei denn, die Person, die „!force“ verwendet, ist selbst ein Admin. Befehle, die dem „Owner“ (Besitzer) vorbehalten sind, können niemals erzwungen werden. Dieser Befehl muss innerhalb eines Channels verwendet werden; eine Nutzung per Privatnachricht (PM) ist nicht möglich.
+
+Dieser Befehl ist nur im Debug-Modus verfügbar.
+
+=== !refreshdb (+A) ===
+
+Aktualisiert die Nachverfolgungsvariablen mit den Inhalten der Datenbank. Dies kann dazu genutzt werden, den Ablauf von Stasis-Zuständen erneut zu überprüfen; zudem ist es hilfreich, falls die Datenbank mittels einer manuellen SQL-Abfrage geändert wurde und diese aktualisierten Informationen in den Bot neu geladen werden sollen.
+
+=== !restart [-force] [reason] (+D) ===
+
+Veranlasst den Bot dazu, sich zu beenden und anschließend neu zu starten (wobei ein neuer Prozess erstellt wird). Dadurch werden am Code des Bots vorgenommene Änderungen – etwa durch die Bearbeitung oder die Ausführung von python funktionen – wirksam. Sollte der Befehl während eines laufenden Spiels verwendet werden, muss -force hinzugefügt werden, um einen versehentlichen Neustart zu verhindern. Wird ein Grund angegeben, so erscheint dieser in der Beendigungsnachricht. Falls zum Zeitpunkt des Neustarts Spieler anwesend sind, werden diese vom Bot nach dessen Rückkehr in den Kanal namentlich hervorgehoben.
+
+'''Aliases:''' !frestart
+
+=== !revealroles (+A) ===
+
+Gibt sämtliche Informationen über das laufende Spiel preis, einschließlich der Rollenverteilung sowie rollenspezifischer Details – etwa wer welche Totems besitzt, wen die Assassinen ins Visier nehmen usw. Im Debug-Modus unterliegt die Nutzung keinerlei Einschränkungen und kann direkt im Kanal erfolgen. Im normalen Modus hingegen darf dieser Befehl ausschließlich von verstorbenen oder noch nicht am Spiel teilnehmenden Spielern verwendet werden; die Antwort erfolgt in diesem Fall stets per Privatnachricht (PM). Aktive „rächende Geister“ (vengeful ghosts) gelten im Kontext dieses Befehls nicht als „verstorben“.
+
+Dieser Befehl ist ausschließlich im Debug-Modus verfügbar.
+
+=== !rforce <role> <command> (+D) ===
+
+Zwingt alle Personen mit der angegebenen Rolle dazu, den jeweiligen Befehl auszuführen. Bei Verwendung der speziellen Rolle * werden alle aktuell aktiven Teilnehmenden dazu gezwungen, den Befehl auszuführen. Es darf sich nicht um einen Admin-Befehl handeln, es sei denn, die Person, die !rforce verwendet, ist selbst Admin. Befehle, die dem „Owner“ (Besitzer) vorbehalten sind, können unter keinen Umständen erzwungen werden. Dieser Befehl muss innerhalb eines Kanals verwendet werden; eine Nutzung per Privatnachricht (PM) ist nicht möglich.
+
+Dieser Befehl ist nur im Debug-Modus verfügbar.
+
+=== !frole <nick> <role|+template|-template>[=<param>] (+D) ===
+
+Ändert die Rolle eines Spielers (nick) oder fügt eine Vorlage hinzu bzw. entfernt sie. Wird der Befehl auf eine Person angewendet, die aktuell nicht am Spiel teilnimmt, tritt diese dem Spiel bei und erhält die entsprechende Rolle. Bestimmte Rollen und Vorlagen können einen Parameter entgegennehmen. So lässt sich beispielsweise festlegen, welches Totem ein Schamane besitzt mittels '''!frole nick shaman=totem''' oder über wie viele Kugeln ein Schütze (gunner) verfügt mittels '''!frole nick +gunner=number'''.
+
+Dieser Befehl ist nur im Debug-Modus verfügbar.
+
+=== !fsay <target> <message> (+G) ===
+
+Veranlasst den Bot dazu, eine Nachricht an ein Ziel zu senden. Wird der Befehl von einem Nicht-Administrator verwendet, ist als Ziel ausschließlich der Hauptkanal zulässig; andernfalls kann ein beliebiges Ziel gewählt werden.
+
+=== !spectate <wolfchat|deadchat> [on|off] (+G) ===
+
+Ermöglicht es dir, den „Wolf-Chat“ (Wolfchat) oder den „Chat der Toten“ (Deadchat) zu beobachten – oder diese Beobachtung wieder zu beenden. Du erhältst alle Nachrichten, die in dem jeweiligen Chat geschrieben werden. Im Debug-Modus gibt es keinerlei Einschränkungen bei der Nutzung; der Befehl kann direkt im Kanal verwendet werden. Im normalen Modus darf der Befehl hingegen nur von verstorbenen oder noch nicht am Spiel teilnehmenden Spielern genutzt werden; die Antwort erfolgt in diesem Fall stets per Privatnachricht (PM). „Rachsüchtige Geister“ (vengeful ghosts), die gerade aktiv sind, gelten im Kontext dieses Befehls nicht als „tot“.
+
+Der Befehl `!spectate` erfordert das Flag `+D`, funktioniert ausschließlich für den „Wolf-Chat“ und benachrichtigt die Teilnehmer des Chats darüber, dass jemand mitliest. Der Befehl `!fspectate` erfordert das Flag `+G`, funktioniert sowohl für den „Wolf-Chat“ als auch für den „Chat der Toten“ – und die Teilnehmer des Chats erhalten keine Benachrichtigung darüber, dass jemand mitliest.
+
+'''Aliases:''' !fspectate
+
+=== !fstart (+G) ===
+
+Erzwingt den Spielstart und ignoriert dabei eine gegebenenfalls laufende Wartezeit. Alle anderen Voraussetzungen für den Spielstart (z. B. Mindest- und Höchstanzahl an Spielern) müssen dennoch erfüllt sein.
+
+=== !fstasis <nick|account|host> [amount] (+A)) ===
+
+Dient zum Abfragen oder Festlegen der „Stasis“ (Einschränkung) für einen Benutzer. Wird der Befehl ohne Angabe eines Wertes verwendet, zeigt er an, wie viel Stasis aktuell für den angegebenen Nicknamen, Account oder Host besteht. Wird ein Wert angegeben, so wird die Stasis für diesen Nicknamen, Account oder Host auf den entsprechenden Wert gesetzt. Stasis hindert eine Person daran, an der angegebenen Anzahl von Spielen teilzunehmen; der Wert verringert sich bei jedem Spielstart um 1. Um die Stasis für jemanden vollständig aufzuheben, setzen Sie den Wert auf 0. Standardmäßig kann dieser Befehl nur dazu verwendet werden, Stasis zu verringern oder zu entfernen – das Hinzufügen von Stasis ist nicht möglich. Um dieses Verhalten zu ändern, setzen Sie `RESTRICT_FSTASIS = False` in Ihrer `botconfig.py`. Informationen zum Hinzufügen von Stasis finden Sie unter `!fwarn add`. Das Verringern der Stasis mittels `!fstasis` hat keinen Einfluss auf den Zeitpunkt, an dem die Stasis regulär auslaufen würde; das Hinzufügen von Stasis (sofern der Befehl nicht eingeschränkt ist) passt hingegen das Ablaufdatum an.
+
+=== !fstop (+G) ===
+
+Beendet ein aktuell laufendes Spiel. Das Spiel wird nicht in Statistiken einbezogen.
+
+=== !fwait <time> (+G) ===
+
+Fügt der Wartezeit eine Anzahl von Sekunden hinzu oder entfernt sie.
+
+=== !fwarn add [-account] <nick> <points> [-expires expiry] [-stasis stasis] [-deny command]... [-ban duration (+GAD) ===
+
+Fügt dem angegebenen Benutzer eine Verwarnung hinzu. Der Benutzer kann entweder über seinen Nicknamen im Kanal oder – durch Angabe von `-account` – über seinen expliziten Kontonamen identifiziert werden. Die meisten Parameter sind optional und können in der Regel weggelassen werden, da das automatische Sanktionssystem meist ausreicht; sie stehen jedoch für den Fall zur Verfügung, dass eine manuelle Konfiguration erforderlich ist. Über den Parameter für Verwarnungspunkte lässt sich festlegen, wie viele Punkte vergeben werden sollen. Mit `-expires` kann ein Ablaufdatum definiert werden (z. B. `-expires 7d` oder `-expires never`); wird dieser Parameter nicht angegeben, gilt standardmäßig eine Frist von 30 Tagen. Zulässige Suffixe für die Zeitangabe sind „d“ für Tage, „m“ für Minuten und „h“ für Stunden. Alternativ kann „never“ gewählt werden, damit die Verwarnung dauerhaft bestehen bleibt. Über `-stasis` kann eine bestimmte Anzahl von „Stasis“-Spielen (Spielbeschränkungen) festgelegt werden, anstatt auf den standardmäßigen [[Warnings#Automatic_sanctions|automatischen Sanktionspfad]] zurückzugreifen. Mit `-deny` lässt sich der Zugriff auf einen bestimmten Befehl (der nicht das eigentliche Spielgeschehen betrifft) unterbinden; dieser Parameter kann bei einer Verwarnung auch mehrfach verwendet werden. Über `-ban` kann eine Verwarnung explizit um eine Sperre (Ban) ergänzt werden. Diese läuft nach der angegebenen Dauer ab – hierfür gilt dieselbe Syntax wie bei `-expires` (wobei „never“ in diesem Kontext nicht zulässig ist). Wird kein Suffix angegeben, endet die Sperre automatisch, sobald genügend Verwarnungen abgelaufen sind, sodass die verbleibende Punktzahl einen bestimmten Schwellenwert erreicht oder unterschreitet. Der Grund für die Verwarnung wird dem betroffenen Benutzer angezeigt, während interne Notizen ausschließlich für andere Administratoren sichtbar sind. Diese Notizen werden mithilfe des Arguments `-notes` vom eigentlichen Grund getrennt.
+
+Beispiel
+<pre>
+Basic usage:
+!fwarn add Max 1 Unhöflich sein
+
+Admin-Notizen:
+!fwarn add Max 1 Unhöfliches Verhalten – Anmerkungen: Siehe Kanal-Protokoll vom 21.06.2016 um 13:13 Uhr UTC
+
+Ablaufdatum anpassen:
+!fwarn add Max 1 -expires 90d Unhöfliches Verhalten
+
+Sanktionen:
+!fwarn add Max 1 -stasis 3 -deny goat Missbrauch von !goat
+</pre>
+
+=== !fwarn del <id> (+ADG) ===
+
+Löscht die Warnung mit der angegebenen ID. Warnungen können derzeit nicht wiederhergestellt werden. Es empfiehlt sich, die Notizen mittels !fwarn set anzupassen, um den Grund für das Löschen der Warnung zu vermerken. Gelöschte Warnungen sind für normale Nutzer nicht einsehbar; sie können nur von Admins gesehen werden.
+
+=== !fwarn set <id> [-expires expiry] [-reason reason] [-notes notes] (+A) ===
+
+Ändert das Ablaufdatum, den Grund oder die Notizen der Warnung. Wird ein Parameter nicht angegeben, bleibt er unverändert. Um die Notizen zu löschen, geben Sie `-notes` ohne nachfolgenden Wert an. Ein etwaiges Ablaufdatum wird ausgehend vom Zeitpunkt der ursprünglichen Erteilung der Warnung berechnet.
+
+Beispiel:
+<pre>
+Ablaufzeit und Notizen ändern, den Grund dabei unverändert lassen:
+!fwarn set 5 ~60d -notes Anhaltende Belästigung
+
+Notizen löschen
+!fwarn set 5 -notes
+</pre>
+
+=== !fwarn list [-all] [-account] <nick|*> [page] (+ADG) ===
+
+Zeigt eine Liste von Warnungen an. Wenn die Option -all nicht angegeben ist, werden nur aktive (d. h. weder abgelaufene noch gelöschte) Warnungen angezeigt. Ist -all angegeben, werden zusätzlich auch abgelaufene und gelöschte Warnungen aufgeführt. Wird kein Benutzer angegeben, werden alle Warnungen angezeigt; andernfalls werden nur die Warnungen für den jeweiligen Benutzer ausgegeben. Als Benutzer kann entweder der Nickname einer Person im Kanal, eine Hostmaske im Format „Nick!Benutzer@Host“ oder ein mit einem „=“-Zeichen versehener Accountname (z. B. =Account) angegeben werden. Es werden jeweils 10 Warnungen gleichzeitig angezeigt; über den Parameter „page“ lassen sich weitere Seiten mit Warnungen aufrufen. Die Warnungen werden in der Reihenfolge vom neuesten zum ältesten Eintrag aufgelistet.
+
+=== !fwarn view <id> (+ADG) ===
+
+Zeigt Details zur jeweiligen Warnung an.
+
+== Befehle nur für den Eigentümer ==
+
+Diese Befehle erfordern Inhaberzugriff.
+
+=== !eval <expression> ===
+
+Wertet den Ausdruck als Python-Ausdruck aus und gibt das Ergebnis aus. '''Warnung: Dies ist gefährlich und kann erheblichen Schaden anrichten!''' In der Regel wirst du dies nicht benötigen, da es hauptsächlich zu Test- und Debugging-Zwecken eingesetzt wird.
+
+Dieser Befehl ist nur im Debug-Modus verfügbar und kann im normalen Modus nicht aktiviert werden.
+
+=== !exec <code> ===
+
+Führt beliebigen Python-Code aus. '''Warnung: Dies ist gefährlich und kann erheblichen Schaden anrichten!''' In der Regel wirst du dies nicht benötigen, da es hauptsächlich zu Test- und Debugging-Zwecken eingesetzt wird.
+
+Dieser Befehl ist nur im Debug-Modus verfügbar und kann im normalen Modus nicht aktiviert werden.
+
+== Befehle anhand von Rollen ==
+
+=== +D Bot Owner ===
+* aftergame
+* lastgame
+* restart
+* update
+* fday
+* fnight
+* force
+* rforce
+* frole
+* refreshdb
+
+
+=== +A Bot Admin ===
+* fdie
+* fflags
+* fsend
+* template
+* fwarm
+* fjoin
+* fleave
+* fstasis
+* revealroles
+
+=== +G Game Mod ===
+* fdo
+* fsay
+* fstart
+* fstop
+* fgame
+* fgoat
+* spectate
+* fwait
