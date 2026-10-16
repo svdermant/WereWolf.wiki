@@ -1,0 +1,163 @@
+Dies sind Befehle, die von allen Spielern ausgeführt werden können. Parameter in spitzen Klammern <> sind erforderlich. Parameter in eckigen Klammern <code>[]</code> sind optional. Hier wird das Präfix "!" verwendet, da dies die Standardeinstellung ist; je nach Konfiguration durch den Bot-Betreiber kann dieses jedoch abweichen.
+
+== Befehle vor Spielbeginn ==
+
+=== <code>!join [game mode]</code> ===
+Aliases: !j
+
+Fügt dich dem Spiel hinzu und stimmt für den angegebenen Spielmodus ab. Hat keine Auswirkung, falls du bereits beigetreten bist. Es wird automatisch eine Wartezeit von 25 Sekunden hinzugefügt, bevor das Spiel gestartet werden kann – es sei denn, du bist dem Spiel bereits zuvor beigetreten und hast es wieder verlassen. Sollte das Spiel nicht innerhalb von 60 Minuten nach dem Zeitpunkt, an dem die erste Person den Befehl „!join“ verwendet hat, gestartet werden, wird es automatisch abgebrochen.
+
+=== <code>!game <game mode></code> ===
+Aliases: !vote, !v
+
+Stimmt für den jeweiligen Spielmodus ab. Kann nur verwendet werden, wenn man dem Spiel beigetreten ist.
+
+=== <code>!games</code> ===
+Aliases: !modes
+Zeigt die verfügbaren Spielmodi an.
+
+=== <code>!votes</code> ===
+Aliases: !v
+
+Hier wird angezeigt, für welche Spielmodi abgestimmt wurde und welcher Modus voraussichtlich ausgewählt wird. Ist ein Spielmodus fett gedruckt, kommt er als gültiger Kandidat für eine Auswahl durch den Bot infrage. Wenn ein Spielmodus zwar Stimmen erhalten hat, aber nicht fett gedruckt ist, liegt das entweder daran, dass für diesen Modus eine Mehrheit erforderlich ist – die jedoch noch nicht erreicht wurde –, oder daran, dass der Modus Beschränkungen hinsichtlich der Spieleranzahl aufweist, wobei aktuell entweder zu wenige oder zu viele Spieler beigetreten sind.
+
+=== <code>!start</code> ===
+Abstimmung zum Spielstart. Je nach Anzahl der beigetretenen Spieler kann es erforderlich sein, dass mehrere Personen den Befehl „!start“ eingeben, damit das Spiel beginnt. Dieser Befehl unterliegt einer zeitlichen Beschränkung und kann nur alle 10 Sekunden verwendet werden. Wenn für einen Spielmodus eine Mehrheit erzielt wurde und dieser Modus für die aktuelle Spieleranzahl zulässig ist, wird er ausgewählt (bei einem Gleichstand wird einer der betroffenen Modi zufällig bestimmt). Sollte keine Mehrheit zustande kommen, wird der Spielmodus zufällig festgelegt – wobei Modi, für die gestimmt wurde, eine höhere Wahrscheinlichkeit haben, ausgewählt zu werden, als Modi, für die nicht gestimmt wurde.
+
+=== <code>!wait</code> ===
+Aliases: !w
+
+Fügt der Uhr eine Wartezeit von 30 Sekunden hinzu. Während dieser Wartezeit kann das Spiel nicht gestartet werden. Dieser Befehl unterliegt einer Beschränkung, die auf einem Token-System basiert: Jedes Spiel beginnt mit 2 Token, jede Verwendung verbraucht einen Token, und alle 60 Sekunden wird ein Token regeneriert. Es können maximal 3 Token gleichzeitig gespeichert werden; sind keine Token verfügbar, kann der Befehl nicht verwendet werden. Der Befehl hat keine Wirkung, wenn du dem Spiel nicht beigetreten bist.
+
+=== <code>!quit</code> ===
+Aliases: !leave
+
+Verlässt das Spiel. Hat keine Auswirkung, falls du dem Spiel nicht beigetreten bist.
+
+=== <code>!time</code> ===
+Zeigt an, wie viel Zeit auf dem Warte-Timer verbleibt oder bis das Spiel abgebrochen wird.
+
+=== <code>!retract</code> ===
+Aliases: !r
+
+Nimmt deine Abstimmung für einen Spielmodus zurück. Hat keine Auswirkung, falls du für keinen Spielmodus abgestimmt hast.
+
+=== <code>!stats</code> ===
+Zeigt die Liste der am Spiel teilnehmenden Spieler an. Dies ist nützlich, um die Aufmerksamkeit aller zu wecken, wenn das Spiel kurz vor dem Beginn steht – vorausgesetzt, die Clients der Spieler sind so konfiguriert, dass sie bei Erwähnung des jeweiligen Nicknamens eine Benachrichtigung ausgeben.
+
+=== <code>!roles [game mode] [player count]</code> ===
+Zeigt die Liste der Rollen für den angegebenen Modus an – oder für den Standardmodus, falls kein Modus spezifiziert wurde. Wird eine Spieleranzahl angegeben, werden nur die Rollen angezeigt, die für diese Spieleranzahl existieren.
+
+== Spielbezogene Befehle ==
+
+=== <code>!vote <nick></code> ===
+Aliases: !v
+
+Man kann dafür stimmen, einen Spieler (bzw. dessen Nicknamen) aus dem Spiel zu nehmen. Dies ist nur tagsüber möglich. Ein Spieler scheidet aus, wenn mehr als die Hälfte der Mitspieler für ihn stimmt. Als Sonderfall kann man im Standard-Spielmodus bei 9 oder weniger Spielern auch gegen den Bot stimmen (mittels `!vote` und dessen Nicknamen), falls man vermutet, dass keine Werwölfe im Spiel sind und stattdessen der Bot die Spieler eliminiert (ein sogenanntes „Dorfbewohner-Spiel“). Dorfbewohner-Spiele sind standardmäßig deaktiviert; eine Abstimmung gegen den Bot hat in diesem Fall – oder wenn ein anderer Spielmodus aktiv ist – keinerlei Auswirkungen.
+
+=== <code>!votes</code> ===
+Aliases: !v
+Zeigt die aktuellen Stimmen für „töten“ und „enthalten“. Stimmen werden hier auch dann aufgelistet, wenn sie nicht gezählt werden – etwa bei Stimmen, die durch Ungeduld- oder Pazifismus-Totems entstehen. Stimmen, die doppelt gezählt werden (etwa durch ein Einfluss-Totem), erscheinen dennoch nur ein einziges Mal.
+
+=== <code>!novote</code> ===
+Aliases: !abstain, !nv, !abs
+
+Stimmt dafür, an diesem Tag niemanden zu töten. Kann nur während der Tagphase und nur einmal pro Spiel eingesetzt werden. Im Gegensatz zu einer Abstimmung für eine Tötung, bei der mehr als die Hälfte der Spieler zustimmen muss, reicht hier eine Zustimmung von ≥ 50 % der Spieler aus. Dies ermöglicht es, bei einem Gleichstand eine Entscheidung herbeizuführen und zu verhindern, dass die Tagphase aufgrund von Zeitablauf endet.
+
+=== <code>!myrole</code> ===
+Informiert dich per Privatnachricht über deine Rolle. Dieser Befehl kann in einem Kanal oder per Privatnachricht eingegeben werden, die Antwort erfolgt jedoch stets per Privatnachricht.
+
+=== <code>!stats</code> ===
+Dieser Befehl erfüllt zwei Zwecke. Erstens listet er alle Spieler auf, die noch im Spiel sind; er kann zudem dazu dienen, diese zu benachrichtigen oder ihre Aufmerksamkeit zu erlangen, falls dies erforderlich sein sollte. Zweitens zeigt er Informationen darüber an, welche Rollen im Spiel sind. Wird der Befehl in einem Kanal verwendet, unterliegt er einer Nutzungsbeschränkung (Rate-Limit); er kann jedoch jederzeit auch per Privatnachricht gesendet werden.
+
+=== <code>!roles [game mode] [player size]</code> ===
+Funktioniert fast genauso wie der Befehl „!roles“ vor Spielbeginn – mit dem Unterschied, dass bei fehlender Angabe eines Modus nicht der Standardmodus, sondern der aktuell aktive Spielmodus angezeigt wird.
+
+=== <code>!retract</code> ===
+Aliases: !r
+
+Wird der Befehl im Kanal verwendet, zieht er deine Stimme für einen Tötungsversuch oder eine Enthaltung zurück. Bestimmte Rollen haben die Möglichkeit, !retract per Privatnachricht (PM) zu nutzen, um die durch ihre Rolle ausgelöste Aktion rückgängig zu machen; wie dies im jeweiligen Fall funktioniert, ist in der Beschreibung der entsprechenden Rolle vermerkt, für die dieser Befehl per Privatnachricht verfügbar ist.
+
+=== <code>!shoot <nick></code> ===
+Du kannst eine Person mit einer Silberkugel beschießen, sofern du eine Waffe und noch Munition hast. Du kannst nicht auf dich selbst schießen. In der persönlichen Rollennachricht, die dir vom Bot zugesendet wird, ist genau beschrieben, was passiert, wenn du auf jemanden schießt.
+
+=== <code>!time</code> ===
+Zeigt an, wie viel Zeit in der aktuellen Phase (Nacht oder Tag) verbleibt. Wird dieser Befehl in einem Kanal verwendet, unterliegt er einer Frequenzbegrenzung; er kann jedoch jederzeit auch per Privatnachricht (PM) gesendet werden.
+
+=== <code>!join</code> ===
+Aliases: !j
+
+Wenn du tot bist oder nicht mitspielst, wirst du dem „Deadchat“ (Chat für Verstorbene) hinzugefügt. Hat keine Auswirkung, falls du mitspielst und nicht tot bist.
+
+=== <code>!quit</code> ===
+Aliases: !leave
+Du verlässt die laufende Partie, wodurch du automatisch eine „Stasis“-Einheit erhältst. Um versehentliches Verlassen nach Spielbeginn zu verhindern, kann dieser Befehl in den ersten 10 Sekunden einer Partie nicht verwendet werden. Nutze diesen Befehl nur, wenn du das Spiel tatsächlich verlassen musst und nicht rechtzeitig zurückkehren kannst, bevor dich der Inaktivitäts-Timer aus der Partie entfernt.
+
+Falls du dich nicht im Spiel, sondern im „Deadchat“ (Chat für ausgeschiedene Spieler) befindest, verlässt du diesen durch den Befehl. In diesem Fall erhältst du keine „Stasis“-Einheit.
+
+=== <code>!swap</code> ===
+Falls ein anderer Nickname über dasselbe Konto im Spiel angemeldet ist, wechselst du mit diesem Befehl in das Spiel, während der andere Nickname das Spiel verlässt. Du übernimmst dabei die Rolle dieses Nicknames. Dieser Befehl ist nützlich, falls deine alte Sitzung als „Geistersitzung“ (Ghost) weiterbesteht oder wenn du das Gerät gewechselt hast, während die alte Sitzung noch aktiv ist.
+
+=== <code>!goat <nick></code> ===
+Schickt eine Ziege los, um den angegebenen Nicknamen gewaltsam zu attackieren.
+
+== Einstellungen ==
+
+=== <code>!deadchat</code> ===
+Schaltet deine Einstellung für den „Deadchat“ (Chat für Verstorbene) um. Ist die Option aktiviert, trittst du nach deinem Tod automatisch dem Deadchat bei. Ist sie deaktiviert, trittst du nach deinem Tod nicht automatisch bei und musst den Deadchat manuell über den Befehl „!join“ betreten.
+
+=== <code>!notice</code> ===
+Schaltet deine Einstellung für Benachrichtigungen um. Ist sie aktiviert, sendet der Bot Nachrichten per `/NOTICE` an dich. Ist sie deaktiviert, sendet der Bot Nachrichten per `/PRIVMSG` an dich. Manche IRC-Clients zeigen Benachrichtigungen im aktuellen Kanal oder in einem Server-Tab an, anstatt in einem separaten Fenster für private Nachrichten.
+
+=== <code>!pingif [number]</code> ===
+Wird keine Zahl angegeben, wird deine aktuelle „pingif“-Einstellung angezeigt. Wird eine Zahl angegeben, so wird deine „pingif“-Einstellung auf diesen Wert gesetzt (bei 0 wird sie entfernt). Wenn du nicht als „/away“ (abwesend) markiert bist und jemand einem Spiel beitritt, wodurch die Spieleranzahl den angegebenen Wert erreicht oder übersteigt, nennt der Bot automatisch deinen Namen (er „pingt“ dich also).
+
+== Verschiedenes ==
+
+=== <code>!admins</code> ===
+Aliases: !ops
+
+Benachrichtigt alle Bot-Administratoren, die nicht als „abwesend“ (/away) markiert sind, darüber, dass du Unterstützung benötigst. Kann per Privatnachricht (PM) gesendet werden, um eine Liste der Administratoren zu erhalten, ohne diese dabei zu benachrichtigen.
+
+=== <code>!coin</code> ===
+Aliases: !pony, !cat
+
+Wirft eine Münze. Entscheidungen sollten nicht auf Basis dieses Befehls getroffen werden. Der „Pony“-Befehl lässt ein Pony statt einer langweiligen, gewöhnlichen Münze in die Luft werfen. Der „Katzen“-Befehl lässt eine Katze in die Luft werfen – die übrigens immer auf ihren Pfoten landet.
+
+=== <code>!gamestats [game mode] [player count]</code> ===
+Aliases: !gstats
+
+Werden keine Parameter angegeben, wird angezeigt, wie viele Partien für den Standard-Spielmodus bei der jeweiligen Spieleranzahl gespielt wurden. Wird ein Modus ohne Angabe einer Spieleranzahl genannt, wird angezeigt, wie viele Partien für diesen Modus bei den verschiedenen Spieleranzahlen gespielt wurden. Werden sowohl ein Modus als auch eine Spieleranzahl angegeben, wird die Verteilung der Spielergebnisse für diesen Modus und diese Spieleranzahl angezeigt.
+
+=== <code>!help [command]</code> ===
+Werden keine Parameter angegeben, wird eine Liste der Befehle angezeigt. Wird ein Befehl angegeben, so wird der Hilfetext für diesen Befehl angezeigt.
+
+=== <code>!ping</code> ===
+Gibt eine zufällige Nachricht vom Bot aus – nützlich, um zu prüfen, ob Latenzprobleme vorliegen oder ob noch eine Verbindung zum Server besteht. Kann auch per Privatnachricht (PM) verwendet werden.
+
+=== <code>!playerstats [nick] [role]</code> ===
+Aliases: !p, !mystats [role], !m [role]
+
+Wird kein Nickname angegeben – oder werden die Aliase „!mystats“ beziehungsweise „!m“ verwendet –, so wird angezeigt, wie viele Spiele der ausführende Spieler in den jeweiligen Rollen absolviert hat. Wird ein Nickname angegeben, so wird angezeigt, wie viele Spiele dieser Spieler in den jeweiligen Rollen absolviert hat. Werden sowohl ein Nickname als auch eine Rolle angegeben (oder bei „!mystats“ beziehungsweise „!m“ nur eine Rolle), so wird die Siegesstatistik für diesen Spieler in der betreffenden Rolle angezeigt.
+
+=== <code>!rules</code> ===
+Zeigt die Kanal-/Spielregeln an.
+
+=== <code>!stasis</code> ===
+Zeigt deinen aktuellen Stasis-Wert an. Weitere Informationen findest du im Artikel über [[Stasis]].
+
+== Warnungen ==
+Warnungen werden automatisch erteilt, wenn du beispielsweise während einer Partie das Spiel verlässt oder inaktiv wirst; zudem können sie von Admins aus verschiedenen Gründen ausgesprochen werden. Weitere Informationen findest du im Artikel zu [[Warnungen]].
+
+=== <code>!warn ack <id></code> ===
+Bestätigt die erhaltene Verwarnung. Sobald alle deine Verwarnungen bestätigt wurden, kannst du dem Spiel wieder mit <code>!join</code> beitreten (ein Beitritt ist nicht möglich, solange noch unbestätigte Verwarnungen vorliegen).
+
+=== <code>!warn list [-all] [page]</code> ===
+Zeigt die Liste der Warnungen an, die du erhalten hast. Wenn die Option <code>-all</code> nicht angegeben ist, werden nur aktive (noch nicht abgelaufene) Warnungen angezeigt. Wird <code>-all</code> verwendet, werden zusätzlich auch abgelaufene Warnungen angezeigt. Es werden jeweils 10 Warnungen gleichzeitig dargestellt; um weitere anzuzeigen, kann der Parameter <code>page</code> genutzt werden, um zu anderen Seiten der Warnungsliste zu gelangen. Die Warnungen sind in der Reihenfolge von der neuesten zur ältesten aufgelistet. Details zu einer bestimmten Warnung aus der Liste kannst du mit dem Befehl <code>!warn view</code> abrufen.
+
+=== <code>!warn view <id></code> ===
+Zeigt Details zur jeweiligen Warnung an.
+
+== Siehe auch ==
+* [[Admin Befehle]]
+
