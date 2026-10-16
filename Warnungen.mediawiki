@@ -1,0 +1,59 @@
+Der Bot kann automatisch Verwarnungen aussprechen, wenn du ein laufendes Spiel verlässt oder aufgrund von Inaktivität vom Spiel getrennt wirst. Zudem können Administratoren aus verschiedenen Gründen Verwarnungen erteilen, etwa bei Spamming oder anderem unerwünschten Verhalten. Mit jeder Verwarnung ist eine bestimmte Punktzahl sowie ein Ablaufdatum verbunden; manche Verwarnungen verfallen jedoch nie. Je mehr Verwarnungspunkte du ansammelst, desto strengere Sanktionen verhängt der Bot gegen dich. Darüber hinaus können Administratoren bei der Erteilung von Verwarnungen auch manuell Sanktionen gegen dich verhängen.
+
+== Warnpunkte ==
+Die Gesamtzahl deiner Warnpunkte ergibt sich aus der Summe all deiner aktiven (noch nicht abgelaufenen) Verwarnungen. Mit steigender Anzahl dieser Punkte werden die automatischen Sanktionen strenger.
+
+== Warnungen einsehen ==
+Du kannst deine Warnungen einsehen, indem du den Befehl <code>!warn list</code> verwendest. Standardmäßig werden dir deine 10 aktuellsten Warnungen angezeigt. Die Ausgabe des Befehls sieht in etwa so aus:
+ Du hast 3 aktive Warnpunkte. Du musst alle Warnungen, die mit '''!''' gekennzeichnet sind, mittels „warn ack <id>“ bestätigen, bevor du an Spielen teilnehmen kannst.
+ '''!''' [#10 2016-06-25 01:00:00] Inaktivität während eines Spiels. Wenn du per „!join“ beitrittst, achte bitte auf den Kanal und stelle sicher, dass dein Client dich benachrichtigt, wenn du erwähnt wirst. (1 Punkt, läuft am 2016-07-25 01:00:00 ab)
+ [#8 2016-06-23 08:23:00] Spammen von „!goat“. (2 Punkte, läuft nie ab)
+
+Anhand dieser Liste lässt sich Folgendes ablesen:
+* Deine aktuelle Anzahl an Verwarnungspunkten.
+* Verwarnung Nr. 10 beginnt mit „!!!“ – das bedeutet, dass sie noch nicht bestätigt wurde. Um einem Spiel beitreten zu können, musst du diese Verwarnung zunächst mit dem Befehl <code>!warn ack 10</code> bestätigen.
+* Du kannst die Gründe für eine bestimmte Verwarnung einsehen. Für weitere Details zu einer Verwarnung kannst du den Befehl <code>!warn view</code> verwenden (zum Beispiel: <code>!warn view 8</code>).
+* Die Zeitangabe direkt hinter der Verwarnungsnummer gibt an, wann die Verwarnung erteilt wurde.
+* Verwarnung Nr. 10 läuft nach einem Monat ab, während Verwarnung Nr. 8 dauerhaft bestehen bleibt.
+
+Um eine bestimmte Verwarnung einzusehen, kann der Befehl <code>!warn view</code> verwendet werden. So sieht beispielsweise <code>!warn view 8</code> aus:
+ Verwarnung Nr. 8, erteilt am 23.06.2016 um 08:23:00 Uhr. 2 Punkte. Aktuell aktiv, läuft nicht ab.
+ Spammen von !goat.
+ Sanktionen: „Goat“-Befehl verweigert.
+
+Wir sehen hier weitgehend dieselben Informationen wie in der Liste; in dieser Ansicht werden jedoch zusätzlich Sanktionen angezeigt, die im Zusammenhang mit dieser Verwarnung verhängt wurden – etwa eine vorübergehende Sperre (Stasis) oder die Verweigerung bestimmter Befehle. In diesem Fall wurde mir der Zugriff auf den Befehl „!goat“ entzogen, was bedeutet, dass ich ihn nicht mehr verwenden kann.
+
+== Sanktionen ==
+Mit Verwarnungen können Sanktionen verbunden sein – das sind Maßnahmen, die über die Verwarnung selbst hinausgehen und dich betreffen können. Aktuell können folgende Sanktionen im Zusammenhang mit Verwarnungen verhängt werden:
+* Eine Verwarnung kann dazu führen, dass du eine gewisse Dauer an [[Stasis]] erhältst. Beachte, dass der Ablauf der Stasis unabhängig vom Ablauf der Verwarnung erfasst wird (läuft die Verwarnung also vor der Stasis ab, wird die Stasis dadurch nicht aufgehoben).
+* Eine Verwarnung kann dich bis zu ihrem Ablauf an der Nutzung bestimmter Befehle hindern.
+* Eine Verwarnung kann eine zeitlich begrenzte Sperre nach sich ziehen – entweder für einen festgelegten Zeitraum oder so lange, bis genügend Verwarnungen abgelaufen sind, sodass deine Anzahl an Verwarnungspunkten unter einen bestimmten Schwellenwert sinkt.
+
+Sanktionen können entweder automatisch bei Erreichen bestimmter Warnpunktzahlen (siehe unten) oder manuell von Administratoren verhängt werden.
+
+== Automatische Sanktionen == 
+Sobald Sie eine bestimmte Anzahl an Warnpunkten erreichen, können verschiedene Sanktionen gemäß der folgenden Tabelle automatisch verhängt werden.
+
+{| class="wikitable"
+!Warnpunkte!!Sanktionen
+|-
+|1||Keine
+|-
+|2||1 Spiel Stasis
+|-
+|3||1 Spiel Stasis
+|-
+|4||2 Spiele Stasis
+|-
+|5||3 Spiele Stasis
+|-
+|6||5 Spiele Stasis
+|-
+|7||7 Spiele Stasis
+|-
+|8||10 Spiele Stasis
+|-
+|9||13 Spiele Stasis
+|-
+|10+||Vorübergehende Sperre, bis genügend Warnungen abgelaufen sind und Sie auf 5 oder weniger Warnpunkte gesunken sind
+|}
