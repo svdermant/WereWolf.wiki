@@ -194,7 +194,7 @@ Dieser Befehl ist nur im Debug-Modus verfügbar und kann im normalen Modus nicht
 
 === +A Bot Admin ===
 * fdie
-* fwarm
+* fwarn
 * fjoin
 * fleave
 * fstasis
