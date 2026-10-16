@@ -1,7 +1,7 @@
 Auf dieser Seite stehe die Befehle die nur bestimmte Rollen ausführen können Bot-Owner (+D), Bot-Admins (+A), Game-Mods (+G) etc....
 
 == Admin Befehle ==
-Diese Befehle erfordern entweder Administrator- oder Eigentümer-Zugriffsrechte Als Rollen oder können dem Benutzer mittels `!fflags` zugewiesen werden. Das für den jeweiligen Befehl erforderliche Flag ist in der Überschrift angegeben; alternativ können Administratoren (Personen mit dem `+F`-Flag) sämtliche Administratorbefehle ausführen.
+Diese Befehle erfordern entweder Administrator- oder Eigentümer-Zugriffsrechte Als Rollen oder können dem Benutzer später mittels `!fflags` zugewiesen werden. Das für den jeweiligen Befehl erforderliche Flag ist in der Überschrift angegeben; alternativ können Administratoren (Personen mit dem `+A`-Flag) sämtliche Administratorbefehle ausführen.
 
 === !aftergame <command> [parameters] (+D) ===
 
@@ -13,9 +13,9 @@ Bewirkt, dass der angegebene !Befehl nach Abschluss des aktuellen Spiels ausgef�
 
 Beendet die Nacht sofort. Alle Nachtbefehle, die vor der Verwendung von !fday erteilt wurden, werden dennoch ausgeführt (wie etwa Tötungen, das Verteilen von Totems usw.).
 
-=== !fdie [-force{{!}}-dirty] [reason]}} (+D) ===
+=== !fdie [-force|-dirty] [reason] (+D) ===
 
-Veranlasst den Bot dazu, den Server zu verlassen und sich anschließend zu beenden (wobei der Prozess des Bots terminiert wird). Wird der Befehl während eines laufenden Spiels verwendet, muss {{c|-force}} hinzugefügt werden, um ein versehentliches Beenden zu verhindern. Wird ein Grund angegeben, so erscheint dieser in der Abmeldenachricht. Die Option {{c|-dirty}} erzwingt ein sofortiges Beenden des Bots (ohne zu versuchen, ein laufendes Spiel oder andere Vorgänge ordnungsgemäß abzuschließen). Dies ist hilfreich, falls der reguläre Beendigungsvorgang Fehler meldet. Wird dieser Befehl während eines Schreibvorgangs auf das Dateisystem oder in die Datenbank ausgeführt, so wird dieser Vorgang in seinem aktuellen Zustand abgebrochen. Dies kann zu einem inkonsistenten oder beschädigten Zustand führen, der eine manuelle Bereinigung erforderlich macht. Daher sind regelmäßige Backups dringend zu empfehlen, und diese Option sollte nur als letztes Mittel eingesetzt werden.
+Veranlasst den Bot dazu, den Server zu verlassen und sich anschließend zu beenden (wobei der Prozess des Bots terminiert wird). Wird der Befehl während eines laufenden Spiels verwendet, muss -force hinzugefügt werden, um ein versehentliches Beenden zu verhindern. Wird ein Grund angegeben, so erscheint dieser in der Abmeldenachricht. Die Option -dirty erzwingt ein sofortiges Beenden des Bots (ohne zu versuchen, ein laufendes Spiel oder andere Vorgänge ordnungsgemäß abzuschließen). Dies ist hilfreich, falls der reguläre Beendigungsvorgang Fehler meldet. Wird dieser Befehl während eines Schreibvorgangs auf das Dateisystem oder in die Datenbank ausgeführt, so wird dieser Vorgang in seinem aktuellen Zustand abgebrochen. Dies kann zu einem inkonsistenten oder beschädigten Zustand führen, der eine manuelle Bereinigung erforderlich macht. Daher sind regelmäßige Backups dringend zu empfehlen, und diese Option sollte nur als letztes Mittel eingesetzt werden.
 
 '''Aliases:''' !fbye
 
@@ -108,7 +108,7 @@ Erzwingt den Spielstart und ignoriert dabei eine gegebenenfalls laufende Warteze
 
 === !fstasis <nick|account|host> [amount] (+A)) ===
 
-Dient zum Abfragen oder Festlegen der „Stasis“ (Einschränkung) für einen Benutzer. Wird der Befehl ohne Angabe eines Wertes verwendet, zeigt er an, wie viel Stasis aktuell für den angegebenen Nicknamen, Account oder Host besteht. Wird ein Wert angegeben, so wird die Stasis für diesen Nicknamen, Account oder Host auf den entsprechenden Wert gesetzt. Stasis hindert eine Person daran, an der angegebenen Anzahl von Spielen teilzunehmen; der Wert verringert sich bei jedem Spielstart um 1. Um die Stasis für jemanden vollständig aufzuheben, setzen Sie den Wert auf 0. Standardmäßig kann dieser Befehl nur dazu verwendet werden, Stasis zu verringern oder zu entfernen – das Hinzufügen von Stasis ist nicht möglich. Um dieses Verhalten zu ändern, setzen Sie `RESTRICT_FSTASIS = False` in Ihrer `botconfig.py`. Informationen zum Hinzufügen von Stasis finden Sie unter `!fwarn add`. Das Verringern der Stasis mittels `!fstasis` hat keinen Einfluss auf den Zeitpunkt, an dem die Stasis regulär auslaufen würde; das Hinzufügen von Stasis (sofern der Befehl nicht eingeschränkt ist) passt hingegen das Ablaufdatum an.
+Dient zum Abfragen oder Festlegen der „Stasis“ (Einschränkung) für einen Benutzer. Wird der Befehl ohne Angabe eines Wertes verwendet, zeigt er an, wie viel Stasis aktuell für den angegebenen Nicknamen, Account oder Host besteht. Wird ein Wert angegeben, so wird die Stasis für diesen Nicknamen, Account oder Host auf den entsprechenden Wert gesetzt. Stasis hindert eine Person daran, an der angegebenen Anzahl von Spielen teilzunehmen; der Wert verringert sich bei jedem Spielstart um 1. Um die Stasis für jemanden vollständig aufzuheben, setzen Sie den Wert auf 0. Standardmäßig kann dieser Befehl nur dazu verwendet werden, Stasis zu verringern oder zu entfernen – das Hinzufügen von Stasis ist nicht möglich. Informationen zum Hinzufügen von Stasis finden Sie unter `!fwarn add`. Das Verringern der Stasis mittels `!fstasis` hat keinen Einfluss auf den Zeitpunkt, an dem die Stasis regulär auslaufen würde; das Hinzufügen von Stasis (sofern der Befehl nicht eingeschränkt ist) passt hingegen das Ablaufdatum an.
 
 === !fstop (+G) ===
 
@@ -184,7 +184,6 @@ Dieser Befehl ist nur im Debug-Modus verfügbar und kann im normalen Modus nicht
 * aftergame
 * lastgame
 * restart
-* update
 * fday
 * fnight
 * force
@@ -195,9 +194,6 @@ Dieser Befehl ist nur im Debug-Modus verfügbar und kann im normalen Modus nicht
 
 === +A Bot Admin ===
 * fdie
-* fflags
-* fsend
-* template
 * fwarm
 * fjoin
 * fleave
